@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>С ДНЁМ РАЖДЕНИЯ</title>
+<meta name="claude:search" content="Нарочито ужасный сайт-поздравление с днём рождения в стиле самодельных страниц конца девяностых: кислотный фон, Comic Sans, бегущие строки, мигающий текст, крутящиеся фотографии именинника, фальшивый счётчик посетителей, убегающая кнопка, всплывающие окна и гостевая книга. Шуточная открытка-прикол для друга.">
+<style>
+/* VOICE: нарочно ужасно, но по-доброму, сайт-открытка 1999 года
+   IDEA: самодельная страничка с бесплатного хостинга, сделанная школьником за вечер
+   PICTURE: фото именинника крутится, мигает и подписано стрелками
+   COLOUR and TYPE: кислотный лайм, маджента, синий по жёлтому; Comic Sans и Times
+   LAYOUT: всё по центру, таблицы, бегущие строки, ничего не выровнено */
+:root{color-scheme:light;--a:#00ff00;--b:#ff00ff;--c:#0000ff;--d:#ffff00}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden}
+body{margin:0;background:#ff00ff;color:#0000ff;font:18px/1.3 "Comic Sans MS","Comic Sans",cursive;
+  background-image:repeating-linear-gradient(45deg,#00ff00 0 20px,#ff00ff 20px 40px,#ffff00 40px 60px,#00ffff 60px 80px);
+  cursor:crosshair}
+.wrap{max-width:900px;margin:0 auto;padding:10px;text-align:center}
+h1{font:900 clamp(34px,9vw,84px)/1 Impact,"Arial Black",sans-serif;color:#ff0000;background:#ffff00;border:8px ridge #00ff00;margin:10px 0;padding:10px;
+  text-shadow:4px 4px 0 #0000ff,-3px -3px 0 #00ff00;animation:shake .3s infinite;letter-spacing:-2px}
+@keyframes shake{0%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg) scale(1.02)}100%{transform:rotate(-1deg)}}
+.blink{animation:bl .6s steps(1) infinite}@keyframes bl{50%{visibility:hidden}}
+.rainbow{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,magenta,red);background-size:400%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 2s linear infinite;font-weight:900}
+@keyframes rb{to{background-position:400%}}
+.marq{overflow:hidden;white-space:nowrap;background:#000;color:#00ff00;font:bold 22px "Courier New",monospace;border:4px inset #c0c0c0;padding:6px 0}
+.marq span{display:inline-block;padding-left:100%;animation:mq 12s linear infinite}
+.marq.r span{animation-duration:7s;animation-direction:reverse;color:#ff0}
+@keyframes mq{to{transform:translateX(-100%)}}
+table.bad{width:100%;border:6px outset #c0c0c0;background:#fff;border-collapse:separate;border-spacing:6px;margin:12px 0}
+table.bad td{border:3px dashed #ff0000;padding:10px;vertical-align:top;background:#ccffff}
+.photo{position:relative;display:inline-block;margin:14px}
+.photo img{width:min(320px,80vw);border:12px groove #ffd700;animation:spin 6s linear infinite;box-shadow:0 0 0 6px #ff0000,0 0 40px 10px #00ff00}
+@keyframes spin{0%{transform:rotate(0) scale(1)}25%{transform:rotate(8deg) scale(1.08)}50%{transform:rotate(-6deg) scale(.95) skewX(6deg)}75%{transform:rotate(370deg)}100%{transform:rotate(360deg)}}
+.sticker{position:absolute;font:900 20px Impact,sans-serif;color:#fff;background:#f00;padding:4px 8px;border:3px solid #ff0;transform:rotate(-15deg);white-space:nowrap}
+.heads{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}
+.head{width:64px;height:64px;border-radius:50%;background:url(drug.jpg) 64% 74%/420% auto no-repeat;border:3px solid #ff0;animation:bounce 1s infinite alternate}
+.head:nth-child(2n){animation-delay:.3s;filter:hue-rotate(120deg)}.head:nth-child(3n){filter:invert(1);animation-duration:.6s}.head:nth-child(5n){filter:saturate(6) hue-rotate(250deg)}
+@keyframes bounce{to{transform:translateY(-14px) rotate(25deg)}}
+.btn{font:bold 20px "Times New Roman",serif;background:linear-gradient(#ff0,#f0f);border:5px outset #0f0;color:#00f;padding:10px 18px;cursor:pointer;min-height:44px;margin:6px}
+.btn:active{border-style:inset}
+#run{position:relative;transition:transform .15s}
+.counter{display:inline-block;background:#000;color:#f00;font:bold 26px "Courier New",monospace;padding:4px 8px;border:3px inset #888;letter-spacing:4px}
+.construct{display:inline-block;background:repeating-linear-gradient(-45deg,#000 0 14px,#ff0 14px 28px);padding:10px;margin:10px}
+.construct b{background:#ff0;color:#000;padding:4px 8px;font-family:Arial;font-size:16px}
+.wish{font-size:22px;color:#000;background:#fff;border:4px double #00f;padding:12px;margin:10px 0;text-align:left}
+.wish li{margin:6px 0}
+.small{font-size:11px;color:#808080;font-family:Times}
+.cake{font:bold 16px/1.05 "Courier New",monospace;color:#8b4513;background:#ffe4e1;display:inline-block;padding:10px;border:3px dotted #f0f;white-space:pre;text-align:left}
+.popup{position:fixed;width:min(300px,86vw);background:#c0c0c0;border:3px outset #fff;box-shadow:6px 6px 0 #000;font:14px Tahoma,Arial,sans-serif;color:#000;z-index:10}
+.popup .bar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:3px 6px;display:flex;justify-content:space-between;align-items:center}
+.popup .bar button{font:bold 12px Arial;width:22px;height:20px;border:2px outset #fff;background:#c0c0c0;cursor:pointer;padding:0}
+.popup .body{padding:14px;text-align:center}
+.popup .body .btn{font-size:14px;padding:6px 10px}
+.trail{position:fixed;pointer-events:none;font-size:22px;z-index:20;animation:fade 1s forwards}
+@keyframes fade{to{opacity:0;transform:translateY(30px) rotate(90deg)}}
+textarea,input{font:16px "Comic Sans MS",cursive;border:3px inset #c0c0c0;background:#ffffcc;width:100%;padding:6px}
+.gb{background:#ffffcc;border:2px solid #000;padding:8px;margin:6px 0;text-align:left;color:#000;font-size:15px}
+footer{background:#000;color:#0f0;padding:12px;font:13px "Courier New",monospace;margin-top:20px}
+@media (max-width:600px){table.bad td{display:block;width:auto!important}.cake{font-size:13px}.sticker{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:20s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marq"><span>★★★ ДОБРО ПОЖАЛОВАТЬ НА ОФИЦИАЛЬНЫЙ САЙТ ДНЯ РАЖДЕНИЯ ★★★ ЛУЧШЕ СМОТРЕТЬ В INTERNET EXPLORER 5.0 ПРИ РАЗРЕШЕНИИ 800×600 ★★★ НЕ ЗАКРЫВАЙТЕ СТРАНИЦУ ★★★</span></div>
+
+  <h1>С ДНЁМ РАЖДЕНИЯ <span id="name1">ИМЕНИНИК</span>!!!!!!111</h1>
+
+  <p class="rainbow" style="font-size:30px">🎂🎉 ПОЗДРАВЛЯЕМ ПОЗДРАВЛЯЕМ ПОЗДРАВЛЯЕМ 🎉🎂</p>
+  <p class="blink" style="font-size:26px;color:#ff0000;background:#00ff00;display:inline-block;padding:4px 10px">!!! ВНИМАНИЕ !!! СЕГОДНЯ ОН СТАЛ НА 1 ГОД СТАРШЕ !!!</p>
+
+  <div class="photo">
+    <img src="drug.jpg" alt="Именинник (обведён) и его свита">
+    <span class="sticker" style="top:6%;left:-8%">ВОТ ОН ↓↓↓</span>
+    <span class="sticker" style="bottom:12%;right:-10%;background:#00f;transform:rotate(12deg)">ЛЕГЕНДА</span>
+    <span class="sticker" style="top:44%;left:-14%;background:#0a0;transform:rotate(-30deg);font-size:15px">стрелка показывает<br>на крышу (зачем?)</span>
+  </div>
+
+  <div class="heads" aria-hidden="true"><i class="head"></i><i class="head"></i><i class="head"></i><i class="head"></i><i class="head"></i><i class="head"></i><i class="head"></i></div>
+
+  <div class="marq r"><span>ПОЗДРАВЛЯЕМ! ПОЗДРАВЛЯЕМ! ПОЗДРАВЛЯЕМ! ЛИЦО ЛЕГЕНДЫ СЕЙЧАС ВЫ ВИДИТЕ НА ЭКРАНЕ! ПОЗДРАВЛЯЕМ!</span></div>
+
+  <table class="bad">
+    <tr>
+      <td style="width:40%">
+        <b style="color:#f00;font-size:24px"><u>ФАКТЫ О ИМЕНИНИКЕ:</u></b>
+        <ul style="text-align:left;padding-left:20px;color:#000">
+          <li>Делает селфи с лицом как будто ему должны денег</li>
+          <li>Друзья за спиной смеются, а он нет. Он выше этого</li>
+          <li>Причёска: «мама подстригла, но с душой»</li>
+          <li>Уровень крутости: <span class="rainbow">ДОХРЕНА</span></li>
+          <li>Взгляд пробивает даже экран телефона</li>
+        </ul>
+      </td>
+      <td>
+        <div class="cake">       ) ) ) ) )
+      (_(_(_(_(_)
+     _|_|_|_|_|_|_
+    |~~~~~~~~~~~~~|
+    | С ДР БРАТИК |
+    |~~~~~~~~~~~~~|
+  __|_____________|__
+ |___________________|</div>
+        <p style="color:#f0f;font-weight:bold">ЭТО ТОРТ. НАРИСОВАН ВРУЧНУЮ. ЦЕНИ</p>
+      </td>
+    </tr>
+  </table>
+
+  <div class="wish">
+    <b style="font-size:28px;color:#f00"><span class="blink">►</span> ПОЖЕЛАНИЯ <span class="blink">◄</span></b>
+    <ol>
+      <li>Чтоб деньги были, а проблем <b>НЕ</b> было</li>
+      <li>Чтоб на селфи хоть раз улыбнулся (мы ждём)</li>
+      <li>Здоровья, сил и чтоб друзья всегда были за спиной (как на фото, только чтобы не ржали)</li>
+      <li>Чтоб всё получилось, а что не получилось — получилось потом</li>
+      <li style="font-size:12px">и чтоб этот сайт ты никому не показывал</li>
+    </ol>
+  </div>
+
+  <p>
+    <button class="btn" id="love">НАЖМИ ЕСЛИ ТЫ ИМЕНИНИК</button>
+    <button class="btn" id="run">ЗАКРЫТЬ САЙТ</button>
+  </p>
+
+  <div class="construct"><b>⚠ РАЗДЕЛ «ПОДАРОК» В РАЗРАБОТКЕ С 2003 ГОДА ⚠</b></div>
+
+  <p>Вы посетитель номер: <span class="counter" id="cnt">0000001</span></p>
+  <p class="small">сайт сделан на коленке в блокноте. все права защищены. копировать низя</p>
+
+  <table class="bad">
+    <tr><td>
+      <b style="font-size:22px;color:#00f">📖 ГОСТЕВАЯ КНИГА 📖</b>
+      <form id="gbf" style="margin-top:8px">
+        <input id="gbn" maxlength="40" placeholder="ваше имя (или кличка)" aria-label="Имя">
+        <textarea id="gbt" rows="3" maxlength="300" placeholder="напишите поздравление!!!" aria-label="Поздравление" style="margin-top:6px"></textarea>
+        <button class="btn" type="submit">ОТПРАВИТЬ!!!</button>
+      </form>
+      <div id="gb"></div>
+    </td></tr>
+  </table>
+
+  <footer>Copyright © 1999–2026 ВСЕ ПРАВА ЗАЩИЩЕНЫ. Сайт оптимизирован для Netscape Navigator. Если вы видите этот текст — поздравьте именинника ещё раз.</footer>
+</div>
+
+<script>
+{
+  const NAME = 'ИМЕНИНИК';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // счётчик, который врёт
+  let n = 1337000 + Math.floor(Math.random() * 9000);
+  const cnt = document.getElementById('cnt');
+  setInterval(() => { n += Math.floor(Math.random() * 40) - 9; cnt.textContent = String(n).padStart(7, '0'); }, 400);
+
+  // след за курсором
+  const em = ['🎂', '🎉', '🥳', '🍰', '⭐', '💩', '🎈', '🔥'];
+  let last = 0;
+  document.addEventListener('pointermove', e => {
+    const t = Date.now(); if (t - last < 60) return; last = t;
+    const s = document.createElement('span'); s.className = 'trail';
+    s.textContent = em[Math.floor(Math.random() * em.length)];
+    s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  });
+
+  // всплывающие окна
+  const POPS = [
+    ['ПОЗДРАВЛЯЕМ!!!', 'Вы 1 000 000-й посетитель!! Вы выиграли ТОРТ (воображаемый)', 'ЗАБРАТЬ ТОРТ'],
+    ['Предупреждение', 'Обнаружен именинник на фото. Уровень крутости превышает норму на 400%', 'ОК'],
+    ['Ошибка 404', 'Улыбка на селфи не найдена', 'ПОВТОРИТЬ'],
+    ['Windows', 'Вы уверены что хотите поздравить? Отменить нельзя', 'ДА'],
+    ['Антивирус', 'Обнаружена угроза: СЛИШКОМ МНОГО ПОЗДРАВЛЕНИЙ', 'ОСТАВИТЬ']
+  ];
+  let open = 0, pi = 0;
+  function popup() {
+    if (open >= 3) return;
+    const p = POPS[pi++ % POPS.length];
+    const d = document.createElement('div'); d.className = 'popup';
+    d.style.left = 'calc(' + Math.random().toFixed(2) + ' * (100vw - min(300px, 86vw)))'; d.style.top = (8 + Math.random() * 55) + 'vh';
+    d.innerHTML = '<div class="bar"><span>' + esc(p[0]) + '</span><button aria-label="Закрыть">×</button></div><div class="body"><p>' + esc(p[1]) + '</p><button class="btn">' + esc(p[2]) + '</button></div>';
+    const close = () => { d.remove(); open--; if (Math.random() < .5) setTimeout(popup, 1500); };
+    d.querySelectorAll('button').forEach(b => b.addEventListener('click', close));
+    document.body.appendChild(d); open++;
+  }
+  setTimeout(popup, 2500);
+  setInterval(() => { if (Math.random() < .35) popup(); }, 9000);
+
+  // убегающая кнопка
+  const run = document.getElementById('run');
+  let tries = 0;
+  const flee = () => {
+    tries++;
+    if (tries > 6) { run.textContent = 'ЛАДНО, НЕ ЗАКРОЕШЬ'; run.style.transform = 'rotate(180deg)'; return; }
+    const x = (Math.random() * 2 - 1) * Math.min(140, innerWidth / 4), y = (Math.random() * 2 - 1) * 90;
+    run.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (Math.random() * 40 - 20) + 'deg)';
+  };
+  run.addEventListener('pointerenter', flee);
+  run.addEventListener('click', e => { e.preventDefault(); flee(); popup(); });
+
+  // кнопка именинника
+  document.getElementById('love').addEventListener('click', () => {
+    document.body.style.filter = 'invert(1) hue-rotate(180deg)';
+    setTimeout(() => document.body.style.filter = '', 700);
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement('span'); s.className = 'trail';
+      s.textContent = em[i % em.length];
+      s.style.left = Math.random() * innerWidth + 'px'; s.style.top = Math.random() * innerHeight + 'px';
+      s.style.fontSize = (20 + Math.random() * 40) + 'px';
+      document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+    }
+  });
+
+  // гостевая книга (хранится только в этом браузере)
+  const KEY = 'bday-gb';
+  const gb = document.getElementById('gb');
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { list = []; }
+  if (!list.length) list = [{ n: 'Админ сайта', t: 'С ДР!!! первый нах', d: 'только что' }];
+  const draw = () => { gb.innerHTML = list.map(m => '<div class="gb"><b style="color:#f00">' + esc(m.n) + '</b> <span class="small">(' + esc(m.d) + ')</span><br>' + esc(m.t) + '</div>').join(''); };
+  draw();
+  document.getElementById('gbf').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('gbn').value.trim() || 'Аноним', t = document.getElementById('gbt').value.trim();
+    if (!t) { popup(); return; }
+    list.unshift({ n, t, d: new Date().toLocaleString('ru-RU') });
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 50))); } catch (err) {}
+    document.getElementById('gbt').value = ''; draw();
+  });
+
+  document.title = 'С ДНЁМ РАЖДЕНИЯ ' + NAME + '!!!';
+  let tt = 0; setInterval(() => { document.title = (tt++ % 2 ? '🎂🎂🎂 ' : '!!! ') + 'С ДР ' + NAME + ' !!!'; }, 1000);
+}
+</script>
+</body>
+</html>
